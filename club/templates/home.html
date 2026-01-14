@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Добро пожаловать в спортивный клуб!</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card border-primary">
+            <div class="card-body text-center">
+                <h5><i class="bi bi-people"></i> Спортсменов</h5>
+                <h3>{{ vsego_sportsmenov }}</h3>
+                <a href="/sportsmeny/" class="btn btn-outline-primary btn-sm">Смотреть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card border-success">
+            <div class="card-body text-center">
+                <h5><i class="bi bi-person-badge"></i> Тренеров</h5>
+                <h3>{{ vsego_trenerov }}</h3>
+                <a href="/trenery/" class="btn btn-outline-success btn-sm">Смотреть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card border-warning">
+            <div class="card-body text-center">
+                <h5><i class="bi bi-trophy"></i> Соревнований</h5>
+                <h3>{{ vsego_sorevnovanij }}</h3>
+                <a href="/sorevnovania/" class="btn btn-outline-warning btn-sm">Смотреть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card border-danger">
+            <div class="card-body text-center">
+                <h5><i class="bi bi-activity"></i> Травм</h5>
+                <h3>{{ aktivnyh_travm }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Топ спортсменов</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <tr>
+                        <th>ФИО</th>
+                        <th>Рейтинг</th>
+                        <th>Категория</th>
+                    </tr>
+                    {% for sportsmen in top_sportsmeny %}
+                    <tr>
+                        <td>{{ sportsmen.familiya }} {{ sportsmen.imya }}</td>
+                        <td>{{ sportsmen.reiting }}</td>
+                        <td>{{ sportsmen.get_kategoria_display }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Ближайшие соревнования</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <tr>
+                        <th>Название</th>
+                        <th>Дата</th>
+                        <th>Место</th>
+                    </tr>
+                    {% for sorev in blizhajshie_sorevnovania %}
+                    <tr>
+                        <td>{{ sorev.nazvanie }}</td>
+                        <td>{{ sorev.data }}</td>
+                        <td>{{ sorev.mesto }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
